@@ -38,6 +38,7 @@ class Applicative m => Monad m where
     (<=<)  :: (b -> m c) -> (a -> m b) -> a -> m c
     join   :: m (m a) -> m a
     liftM  :: (Monad m) => (a1 -> r) -> m a1 -> m r -- equivalent to fmap
+    ap     :: Monad m => m (a -> b) -> m a -> m b   -- equivalent to <*>
 ```
 
 The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
