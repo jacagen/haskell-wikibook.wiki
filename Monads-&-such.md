@@ -36,7 +36,7 @@ class Applicative m => Monad m where
     fail   :: String -> m a
 ```
 
-# Do syntactic sugar
+# `do` syntactic sugar
 
 |Do syntax | Actual | Notes |
 |--- | --- | --- |
