@@ -35,6 +35,7 @@ class Applicative m => Monad m where
     (>>)   :: m a -> m b -> m b                     -- Then
     fail   :: String -> m a
     (>=>)  :: (a -> m b) -> (b -> m c) -> a -> m c  -- Monad composition
+    (<==<) :: (b -> m c) -> (a -> m b) -> a -> m c
 ```
 
 ### Laws
