@@ -37,4 +37,10 @@ class Applicative m => Monad m where
 ```
 
 # Do syntactic sugar
+
+|Do syntax | Actual | Notes |
+|--- | --- | --- |
+| `let x = foo in (x + 3)` | test | test |
+
 * Line breaks between actions are really `*>`
+
