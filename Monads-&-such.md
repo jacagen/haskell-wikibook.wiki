@@ -28,15 +28,16 @@ class Functor f => Applicative f where
 
 ```haskell
 class Applicative m => Monad m where
-    return :: a -> m a
+    return :: a -> m a                              -- equivalent to pure
     (>>=)  :: m a -> (a -> m b) -> m b              -- Bind
 
     -- Other
-    (>>)   :: m a -> m b -> m b                     -- Then
+    (>>)   :: m a -> m b -> m b                     -- Then, equivalent to (*>)
     fail   :: String -> m a
     (>=>)  :: (a -> m b) -> (b -> m c) -> a -> m c  -- Monad composition
     (<=<)  :: (b -> m c) -> (a -> m b) -> a -> m c
     join   :: m (m a) -> m a
+    liftM  :: (Monad m) => (a1 -> r) -> m a1 -> m r -- equivalent to fmap
 ```
 
 The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
