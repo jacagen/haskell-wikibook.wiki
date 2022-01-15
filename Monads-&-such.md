@@ -2,7 +2,7 @@
 
 ```haskell
 class Functor f where
-    fmap :: (a -> b) -> f a -> f b
+    fmap :: (a -> b) -> f a -> f b  -- Infix synonym: <$>
 ```
 
 Laws:
@@ -15,6 +15,12 @@ fmap (g . f) = fmap g . fmap f
 # Applicative functor
 ```haskell
 class Functor f => Applicative f where
+    pure :: a -> f a
+    (<*>) :: f (a -> b) -> f a -> f b
+
+    -- Other
+    (*>) :: f a -> f b -> f b
+    (<*) :: f a -> f b -> f a
 ```
 
 # Monad
@@ -26,9 +32,4 @@ class Applicative m => Monad m where
 
     (>>)   :: m a -> m b -> m b         -- Then
     fail   :: String -> m a
-```
-
-Then:
-```haskell
-m >> n = m >>= \_ -> n
 ```
