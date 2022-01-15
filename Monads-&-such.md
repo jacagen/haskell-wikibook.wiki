@@ -29,11 +29,12 @@ class Functor f => Applicative f where
 ```haskell
 class Applicative m => Monad m where
     return :: a -> m a
-    (>>=)  :: m a -> (a -> m b) -> m b  -- Bind
+    (>>=)  :: m a -> (a -> m b) -> m b              -- Bind
 
     -- Other
-    (>>)   :: m a -> m b -> m b         -- Then
+    (>>)   :: m a -> m b -> m b                     -- Then
     fail   :: String -> m a
+    (>=>)  :: (a -> m b) -> (b -> m c) -> a -> m c  -- Monad composition
 ```
 
 ### Laws
