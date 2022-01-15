@@ -16,7 +16,7 @@ fmap (g . f) = fmap g . fmap f
 
 # Monad
 
-```
+```haskell
 class Applicative m => Monad m where
     return :: a -> m a
     (>>=)  :: m a -> (a -> m b) -> m b  -- Bind
@@ -26,6 +26,6 @@ class Applicative m => Monad m where
 ```
 
 Then:
-```
+```haskell
 m >> n = m >>= \_ -> n
 ```
