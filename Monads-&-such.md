@@ -19,9 +19,13 @@ fmap (g . f) = fmap g . fmap f
 ```
 class Applicative m => Monad m where
     return :: a -> m a
-    (>>=)  :: m a -> (a -> m b) -> m b
+    (>>=)  :: m a -> (a -> m b) -> m b  -- Bind
 
-    (>>)   :: m a -> m b -> m b
+    (>>)   :: m a -> m b -> m b         -- Then
     fail   :: String -> m a
 ```
 
+Then:
+```
+m >> n = m >>= \_ -> n
+```
