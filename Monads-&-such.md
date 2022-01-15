@@ -1,5 +1,3 @@
-Welcome to the haskell-wikibook wiki!
-
 # Functor
 
 ```
@@ -12,5 +10,18 @@ Laws:
 ```
 fmap id = id
 fmap (g . f) = fmap g . fmap f
+```
+
+# Applicative functor
+
+# Monad
+
+```
+class Applicative m => Monad m where
+    return :: a -> m a
+    (>>=)  :: m a -> (a -> m b) -> m b
+
+    (>>)   :: m a -> m b -> m b
+    fail   :: String -> m a
 ```
 
