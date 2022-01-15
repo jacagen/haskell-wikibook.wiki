@@ -1,18 +1,19 @@
-# Functor
+# Typeclasses
+## Functor
 
 ```haskell
 class Functor f where
     fmap :: (a -> b) -> f a -> f b  -- Infix synonym: <$>
 ```
 
-Laws:
+### Laws
 
 ```
 fmap id = id
 fmap (g . f) = fmap g . fmap f
 ```
 
-# Applicative functor
+## Applicative functor
 ```haskell
 class Functor f => Applicative f where
     pure :: a -> f a
@@ -23,7 +24,7 @@ class Functor f => Applicative f where
     (<*) :: f a -> f b -> f a
 ```
 
-# Monad
+## Monad
 
 ```haskell
 class Applicative m => Monad m where
@@ -34,3 +35,6 @@ class Applicative m => Monad m where
     (>>)   :: m a -> m b -> m b         -- Then
     fail   :: String -> m a
 ```
+
+# Do syntactic sugar
+* Line breaks between actions are really `*>`
