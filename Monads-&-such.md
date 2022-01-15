@@ -36,6 +36,13 @@ class Applicative m => Monad m where
     fail   :: String -> m a
 ```
 
+### Laws
+
+|Name | Law |
+|--- | --- |
+|Right unit | `m >>= return =  m` |
+|Left unit | `return x >>= f =  f x` |
+
 # `do` syntactic sugar
 
 |Do syntax | Actual | Notes |
