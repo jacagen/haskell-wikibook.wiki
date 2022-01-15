@@ -36,7 +36,10 @@ class Applicative m => Monad m where
     fail   :: String -> m a
     (>=>)  :: (a -> m b) -> (b -> m c) -> a -> m c  -- Monad composition
     (<=<)  :: (b -> m c) -> (a -> m b) -> a -> m c
+    join   :: m (m a) -> m a
 ```
+
+The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
 
 ### Laws
 
