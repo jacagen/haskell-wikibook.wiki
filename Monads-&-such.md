@@ -40,7 +40,7 @@ class Applicative m => Monad m where
 
 |Do syntax | Actual | Notes |
 |--- | --- | --- |
-| `let x = foo in (x + 3)` | test | test |
+| `let x = foo in (x + 3)` | `foo  &  (\x -> id (x + 3))` | `v & f = f v` |
 
 * Line breaks between actions are really `*>`
 
