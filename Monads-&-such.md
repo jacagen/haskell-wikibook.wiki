@@ -42,6 +42,7 @@ class Applicative m => Monad m where
 |--- | --- |
 |Right unit | `m >>= return =  m` |
 |Left unit | `return x >>= f =  f x` |
+|Associativity | `(m >>= f) >>= g = m >>= (\x -> f x >>= g)` |
 
 # `do` syntactic sugar
 
