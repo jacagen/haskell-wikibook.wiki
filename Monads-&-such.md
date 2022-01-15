@@ -13,6 +13,9 @@ fmap (g . f) = fmap g . fmap f
 ```
 
 # Applicative functor
+```haskell
+class Functor f => Applicative f where
+```
 
 # Monad
 
