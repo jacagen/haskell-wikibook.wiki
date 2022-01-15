@@ -10,8 +10,8 @@ class Functor f where
 
 |Name | Law |
 |--- | --- |
-| | `fmap id      = id` |
-| | `fmap (g . f) = fmap g . fmap f` |
+| | `fmap id` **=** `id` |
+| | `fmap (g . f)` **=** `fmap g . fmap f` |
 
 ## Applicative functor
 ```haskell
