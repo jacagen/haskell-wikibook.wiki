@@ -36,6 +36,9 @@ class Functor f => Applicative f where
 class Applicative f => Alternative f where
   empty :: f a
   (<|>) :: f a -> f a -> f a
+
+  -- Other
+  asum :: (Alternative f, Foldable t) => t (f a) -> f a
 ```
 
 ## Laws
@@ -76,8 +79,11 @@ The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and 
 # MonadPlus
 ```haskell
 class Monad m => MonadPlus m where
-  mzero :: m a                -- Equivalent to empty
-  mplus :: m a -> m a -> m a  -- Equivalent to (<|>)
+  mzero :: m a                                         -- Equivalent to empty
+  mplus :: m a -> m a -> m a                           -- Equivalent to (<|>)
+
+  -- Other
+  msum :: (MonadPlus m, Foldable t) => t (m a) -> m a  -- Equivalent to asum
 ```
 
 ## Laws
