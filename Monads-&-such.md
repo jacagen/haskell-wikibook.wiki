@@ -68,6 +68,6 @@ The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and 
 # MonadPlus
 ```haskell
 class Monad m => MonadPlus m where
-  mzero :: m a
-  mplus :: m a -> m a -> m a
+  mzero :: m a                -- Equivalent to empty
+  mplus :: m a -> m a -> m a  -- Equivalent to (<|>)
 ```
