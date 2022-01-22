@@ -83,7 +83,7 @@ class Monad m => MonadPlus m where
 ## Laws
 |Name | Law |
 |--- | --- |
-| empty is a neutral element | `mzero \`mplus\` m  =  m` |
+| empty is a neutral element | `mzero ``mplus`` m  =  m` |
 | empty is a neutral element | `u <\|> empty` **=** `u` |
 | `(<\|>)` is associative | `u <\|> (v <\|> w)` **=** `(u <\|> v) <\|> w` |
 
