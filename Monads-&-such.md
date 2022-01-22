@@ -15,12 +15,12 @@ class Functor f where
 # Applicative functor
 ```haskell
 class Functor f => Applicative f where
-    pure :: a -> f a
+    pure  :: a -> f a
     (<*>) :: f (a -> b) -> f a -> f b
 
     -- Other
-    (*>) :: f a -> f b -> f b
-    (<*) :: f a -> f b -> f a
+    (*>)  :: f a -> f b -> f b
+    (<*)  :: f a -> f b -> f a
 ```
 
 ## Laws
@@ -38,7 +38,7 @@ class Applicative f => Alternative f where
   (<|>) :: f a -> f a -> f a
 
   -- Other
-  asum :: (Foldable t) => t (f a) -> f a
+  asum  :: (Foldable t) => t (f a) -> f a
   guard :: Bool -> m ()
 ```
 
