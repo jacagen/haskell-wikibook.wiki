@@ -41,7 +41,7 @@ class Applicative f => Alternative f where
 ## Laws
 |Name | Law |
 |--- | --- |
-| empty is a neutral element | `empty <&#124;> u` **=** `u` |
+| empty is a neutral element | `empty <\|> u` **=** `u` |
 | empty is a neutral element | `u <|> empty` **=** `u` |
 | `(<|>)` is associative | `u <|> (v <|> w)` **=** `(u <|> v) <|> w` |
 
