@@ -38,7 +38,7 @@ class Applicative f => Alternative f where
   (<|>) :: f a -> f a -> f a
 
   -- Other
-  asum :: (Alternative f, Foldable t) => t (f a) -> f a
+  asum :: (Foldable t) => t (f a) -> f a
 ```
 
 ## Laws
@@ -83,7 +83,7 @@ class Monad m => MonadPlus m where
   mplus :: m a -> m a -> m a                           -- Equivalent to (<|>)
 
   -- Other
-  msum :: (MonadPlus m, Foldable t) => t (m a) -> m a  -- Equivalent to asum
+  msum :: (Foldable t) => t (m a) -> m a  -- Equivalent to asum
 ```
 
 ## Laws
