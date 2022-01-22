@@ -42,8 +42,8 @@ class Applicative f => Alternative f where
 |Name | Law |
 |--- | --- |
 | empty is a neutral element | `empty <\|> u` **=** `u` |
-| empty is a neutral element | `u <|> empty` **=** `u` |
-| `(<|>)` is associative | `u <|> (v <|> w)` **=** `(u <|> v) <|> w` |
+| empty is a neutral element | `u <\|> empty` **=** `u` |
+| `(<|>)` is associative | `u <\|> (v <\|> w)` **=** `(u <|> v) <|> w` |
 
 
 # Monad
