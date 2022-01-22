@@ -28,8 +28,8 @@ class Functor f => Applicative f where
 |--- | --- |
 | Identity | `pure id <*> v` **=** `v` |
 | Homomorphism | `pure f <*> pure x` **=** `pure (f x)` |
-| Interchange | `u <*> pure y` **==** `pure ($ y) <*> u` |
-| Composition | `pure (.) <*> u <*> v <*> w` **==** `u <*> (v <*> w)`
+| Interchange | `u <*> pure y` **=** `pure ($ y) <*> u` |
+| Composition | `pure (.) <*> u <*> v <*> w` **=** `u <*> (v <*> w)`
 
 # Monad
 
