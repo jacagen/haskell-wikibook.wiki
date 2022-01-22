@@ -39,6 +39,7 @@ class Applicative f => Alternative f where
 
   -- Other
   asum :: (Foldable t) => t (f a) -> f a
+  guard :: Bool -> m ()
 ```
 
 ## Laws
