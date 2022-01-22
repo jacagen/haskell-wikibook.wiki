@@ -86,4 +86,8 @@ class Monad m => MonadPlus m where
 | empty is a neutral element | ``mzero `mplus` m`` **=**  `m` |
 | empty is a neutral element | ``m `mplus` mzero`` **=** `m` |
 | `mplus` is associative | ``m `mplus` (n `mplus` o)`` **=** ``(m `mplus` n) `mplus` o`` |
+| left zero | `mzero >>= f` **=** `mzero` |
+| right zero | `m >> mzero` **=** `mzero` |
+
+
 
