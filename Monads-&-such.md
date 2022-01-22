@@ -1,19 +1,18 @@
-# Typeclasses
-## Functor
+# Functor
 
 ```haskell
 class Functor f where
     fmap :: (a -> b) -> f a -> f b  -- Infix synonym: <$>
 ```
 
-### Laws
+## Laws
 
 |Name | Law |
 |--- | --- |
 | | `fmap id` **=** `id` |
 | | `fmap (g . f)` **=** `fmap g . fmap f` |
 
-## Applicative functor
+# Applicative functor
 ```haskell
 class Functor f => Applicative f where
     pure :: a -> f a
@@ -24,7 +23,15 @@ class Functor f => Applicative f where
     (<*) :: f a -> f b -> f a
 ```
 
-## Monad
+## Laws
+|Name | Law |
+|--- | --- |
+| Identity | `pure id <*> v` **=** `v` |
+| Homomorphism | `pure f <*> pure x` **=** `pure (f x)` |
+| Interchange | `u <*> pure y` **==** `pure ($ y) <*> u` |
+| Composition | `pure (.) <*> u <*> v <*> w` **==** `u <*> (v <*> w)`
+
+# Monad
 
 ```haskell
 class Applicative m => Monad m where
@@ -43,7 +50,7 @@ class Applicative m => Monad m where
 
 The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
 
-### Laws
+## Laws
 
 |Name | Law |
 |--- | --- |
