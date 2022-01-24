@@ -4,6 +4,9 @@
 class Monoid m where 
   mempty  :: m
   mappend :: m -> m -> m
+
+  -- Other
+  mconcat :: [a] -> a
 ```
 
 # Functor
