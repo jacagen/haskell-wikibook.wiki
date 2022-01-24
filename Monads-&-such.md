@@ -3,7 +3,7 @@
 ```haskell
 class Monoid m where 
   mempty  :: m
-  mappend :: m -> m -> m
+  mappend :: m -> m -> m  -- Synonym: <>
 
   -- Other
   mconcat :: [a] -> a
