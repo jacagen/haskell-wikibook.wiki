@@ -9,6 +9,16 @@ class Monoid m where
   mconcat :: [a] -> a
 ```
 
+## Laws
+
+|Name | Law |
+|--- | --- |
+| associativity | `(x <> y) <> z` **=** `x <> (y <> z)` |
+| left identity | `mempty <> x` **=** `x` |
+| right identity | `x <> mempty` **=** `x` |
+
+
+
 # Functor
 
 ```haskell
