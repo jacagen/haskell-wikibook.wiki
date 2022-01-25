@@ -37,7 +37,7 @@ class Functor f where
 ```haskell
 class Functor f => Applicative f where
     pure  :: a -> f a
-    (<*>) :: f (a -> b) -> f a -> f b
+    (<*>) :: f (a -> b) -> f a -> f b  -- The f (a -> b) can be roughly called a "morphism"
 
     -- Other
     (*>)  :: f a -> f b -> f b
