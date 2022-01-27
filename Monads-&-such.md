@@ -23,6 +23,8 @@ class Monoid m where
   mconcat :: [a] -> a
 ```
 
+A _commutative monad_ is equivalent to a _commutative applicative functor_.
+
 ## Laws
 
 |Name | Law |
