@@ -63,6 +63,7 @@ class Functor f => Applicative f where
     traverse  :: (a -> fb) -> [a] -> f [b]
     sequenceA :: [f a] -> f [a]
     for_      :: [a] -> (a -> f b) -> f ()
+    (<**>)    :: f a -> f (a -> b) -> f b
 ```
 
 A _commutative_ applicative functor is one where there is no difference in sequencing of effects; _i.e._
