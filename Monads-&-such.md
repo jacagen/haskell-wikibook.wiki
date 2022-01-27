@@ -50,12 +50,17 @@ class Functor f where
 # Applicative functor
 ```haskell
 class Functor f => Applicative f where
-    pure  :: a -> f a
-    (<*>) :: f (a -> b) -> f a -> f b  -- The f (a -> b) can be roughly called a "morphism"
+    pure      :: a -> f a
+    (<*>)     :: f (a -> b) -> f a -> f b             -- The f (a -> b) can be roughly called a "morphism"
 
     -- Other
-    (*>)  :: f a -> f b -> f b
-    (<*)  :: f a -> f b -> f a
+    (*>)      :: f a -> f b -> f b
+    (<*)      :: f a -> f b -> f a
+    liftA     :: (a -> b) -> f a -> f b               -- Equivalent to map
+    liftA2    :: (a -> b -> c) -> f a -> f b -> f c   -- Similarly with liftA3
+    traverse  :: (a -> fb) -> [a] -> f [b]
+    sequenceA :: [f a] -> f [a]
+    for_      :: [a] -> (a -> f b) -> f ()
 ```
 
 ## Laws
