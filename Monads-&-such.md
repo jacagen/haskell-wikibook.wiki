@@ -1,3 +1,19 @@
+```
+
+Functor
+  |
+  +-- Applicative
+  |     |
+  |     +-- Alternative
+  |
+  +-- Monad
+        |
+        +-- MonadPlus
+
+```
+
+
+
 # Monoid
 
 ```haskell
