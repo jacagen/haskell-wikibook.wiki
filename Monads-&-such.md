@@ -58,7 +58,7 @@ class Functor f => Applicative f where
     -- Other
     (*>)      :: f a -> f b -> f b
     (<*)      :: f a -> f b -> f a
-    liftA     :: (a -> b) -> f a -> f b               -- Equivalent to map
+    liftA     :: (a -> b) -> f a -> f b               -- Equivalent to fmap
     liftA2    :: (a -> b -> c) -> f a -> f b -> f c   -- Similarly with liftA3
     traverse  :: (a -> fb) -> [a] -> f [b]
     sequenceA :: [f a] -> f [a]
