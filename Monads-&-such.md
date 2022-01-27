@@ -98,17 +98,21 @@ class Applicative f => Alternative f where
 
 ```haskell
 class Applicative m => Monad m where
-    return :: a -> m a                              -- equivalent to pure
-    (>>=)  :: m a -> (a -> m b) -> m b              -- Bind
+    return   :: a -> m a                                -- equivalent to pure
+    (>>=)    :: m a -> (a -> m b) -> m b                -- Bind
 
     -- Other
-    (>>)   :: m a -> m b -> m b                     -- Then, equivalent to (*>)
-    fail   :: String -> m a
-    (>=>)  :: (a -> m b) -> (b -> m c) -> a -> m c  -- Monad composition
-    (<=<)  :: (b -> m c) -> (a -> m b) -> a -> m c
-    join   :: m (m a) -> m a
-    liftM  :: (Monad m) => (a1 -> r) -> m a1 -> m r -- equivalent to fmap
-    ap     :: Monad m => m (a -> b) -> m a -> m b   -- equivalent to <*>
+    (>>)     :: m a -> m b -> m b                       -- "Then," equivalent to (*>)
+    fail     :: String -> m a
+    (>=>)    :: (a -> m b) -> (b -> m c) -> a -> m c    -- Monad composition
+    (<=<)    :: (b -> m c) -> (a -> m b) -> a -> m c
+    join     :: m (m a) -> m a
+    liftM    :: (a1 -> r) -> m a1 -> m r                -- equivalent to fmap, liftA
+    liftM2   :: (a1 -> a2 -> r) -> m a1 -> m a2 -> m r  -- equivalent to liftA2; there is also liftM3, liftM4, liftM5
+    ap       :: Monad m => m (a -> b) -> m a -> m b     -- equivalent to <*>
+    mapM     :: (a -> m b) -> [a] -> m [b]              -- equivalent to traverse
+    sequence :: [m a] -> m [a]                          -- equivalent to sequenceA
+    forM_    :: [a] -> (a -> m b) -> n ()               -- equivalent to for_
 ```
 
 The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
