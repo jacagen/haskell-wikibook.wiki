@@ -18,3 +18,11 @@ f <$> ma <*> mb <*> mc <*> md <*> ...
 ```
 
 ... applies `f` to the parameters `ma`, `mb`, `mc`, _etc._
+
+Note that:
+
+`f <$> ma` is equivalent to `liftA f ma`
+`f <$> ma <*> mb` is equivalent to `liftA2 f ma mb`
+`f <$> ma <*> mb <*> mc` is equivalent to `liftA3 f ma mb mc`
+
+
