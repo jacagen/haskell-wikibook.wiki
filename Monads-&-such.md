@@ -66,6 +66,10 @@ class Functor f => Applicative f where
 | Interchange | `u <*> pure y` **=** `pure ($ y) <*> u` |
 | Composition | `pure (.) <*> u <*> v <*> w` **=** `u <*> (v <*> w)`
 
+As a result of these:
+
+`fmap f x` *=* `pure f <*> x`
+
 # Alternative
 ```haskell
 class Applicative f => Alternative f where
