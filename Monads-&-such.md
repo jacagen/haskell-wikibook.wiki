@@ -63,6 +63,10 @@ class Functor f => Applicative f where
     for_      :: [a] -> (a -> f b) -> f ()
 ```
 
+A _commutative_ applicative functor is one where there is no difference in sequencing of effects; _i.e._
+
+`f <$> u <*> v` **=** `flip f <$> v <*> u`
+
 ## Laws
 |Name | Law |
 |--- | --- |
