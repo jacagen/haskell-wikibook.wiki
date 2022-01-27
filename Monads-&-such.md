@@ -1,5 +1,4 @@
 ```
-
 Functor
   |
   +-- Applicative
@@ -9,7 +8,6 @@ Functor
   +-- Monad
         |
         +-- MonadPlus
-
 ```
 
 
