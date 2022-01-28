@@ -10,7 +10,13 @@ Functor
              +-- MonadPlus
 ```
 
+In brief:
 
+```haskell
+(<$>) :: Functor t     =>   (a ->   b) -> (t a -> t b)
+(<*>) :: Applicative t => t (a ->   b) -> (t a -> t b)
+(=<<) :: Monad t       =>   (a -> t b) -> (t a -> t b)
+```
 
 # Monoid
 
@@ -120,6 +126,7 @@ class Applicative m => Monad m where
     mapM     :: (a -> m b) -> [a] -> m [b]              -- equivalent to traverse
     sequence :: [m a] -> m [a]                          -- equivalent to sequenceA
     forM_    :: [a] -> (a -> m b) -> n ()               -- equivalent to for_
+    (=<<)    :: (a -> t b) -> t a -> t b
 ```
 
 The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
