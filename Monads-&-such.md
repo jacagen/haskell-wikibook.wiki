@@ -72,14 +72,6 @@ class Functor f => Applicative f where
     (<**>)    :: f a -> f (a -> b) -> f b
 ```
 
-The alternate presentation of applicative functors: 
-
-```haskell
-class Functor f => Monoidal f where
-    unit  :: f ()
-    (*&*) :: f a -> f b -> f (a,b)
-```
-
 A _commutative_ applicative functor is one where there is no difference in sequencing of effects; _i.e._
 
 `f <$> u <*> v` **=** `flip f <$> v <*> u`
@@ -96,6 +88,27 @@ As a result of these:
 
 `fmap f x` *=* `pure f <*> x`
 
+## Alternate presentation
+
+The alternate presentation of applicative functors: 
+
+```haskell
+class Functor f => Monoidal f where
+    unit  :: f ()
+    (*&*) :: f a -> f b -> f (a,b)
+```
+
+And the laws:
+
+```haskell
+fmap snd $ unit *&* v = v                    -- Left identity
+fmap fst $ u *&* unit = u                    -- Right identity
+fmap asl $ u *&* (v *&* w) = (u *&* v) *&* w -- Associativity
+-- asl (x, (y, z)) = ((x, y), z)
+
+fmap (g *** h) (u *&* v) = fmap g u *&* fmap h v -- Bonus law: Naturality
+-- g *** h = \(x, y) -> (g x, h y)
+```
 # Alternative
 ```haskell
 class Applicative f => Alternative f where
@@ -137,8 +150,6 @@ class Applicative m => Monad m where
     (=<<)    :: (a -> t b) -> t a -> t b
 ```
 
-The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
-
 ## Laws
 
 |Name | Law |
@@ -146,6 +157,10 @@ The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and 
 |Right unit    | `m >>= return` **=**  `m` |
 |Left unit     | `return x >>= f` **=**  `f x` |
 |Associativity | `(m >>= f) >>= g` **=** `m >>= (\x -> f x >>= g)` |
+
+## Alternate presentation
+
+The alternate definition of a Monad uses `fmap` (from `Functor`), `return`, and `join`.
 
 # MonadPlus
 ```haskell
