@@ -72,6 +72,14 @@ class Functor f => Applicative f where
     (<**>)    :: f a -> f (a -> b) -> f b
 ```
 
+The alternate presentation of applicative functors: 
+
+```haskell
+class Functor f => Monoidal f where
+    unit  :: f ()
+    (*&*) :: f a -> f b -> f (a,b)
+```
+
 A _commutative_ applicative functor is one where there is no difference in sequencing of effects; _i.e._
 
 `f <$> u <*> v` **=** `flip f <$> v <*> u`
