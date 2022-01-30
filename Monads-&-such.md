@@ -29,8 +29,6 @@ class Monoid m where
   mconcat :: [a] -> a
 ```
 
-A _commutative monad_ is equivalent to a _commutative applicative functor_.
-
 ## Laws
 
 |Name | Law |
@@ -149,6 +147,8 @@ class Applicative m => Monad m where
     forM_    :: [a] -> (a -> m b) -> n ()               -- equivalent to for_
     (=<<)    :: (a -> t b) -> t a -> t b
 ```
+
+A _commutative monad_ is equivalent to a _commutative applicative functor_.
 
 ## Laws
 
