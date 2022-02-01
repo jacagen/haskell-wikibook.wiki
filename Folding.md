@@ -24,3 +24,17 @@ foldr f acc (a:b:c:[]) = f a (f b (f c acc))
 ```haskell
 foldl :: (a -> b -> a) -> a -> [b] -> a
 ```
+
+```
+  :                            f
+ / \                          / \
+a   :       foldl f acc      f   c
+   / \    ------------->    / \
+  b   :                    f   b 
+     / \                  / \
+    c  []                acc a
+```
+
+```haskell
+foldl f acc (a:b:c:[]) = f (f (f acc a) b) c
+```
