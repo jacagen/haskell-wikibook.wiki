@@ -1,0 +1,1 @@
+* [Haskell](https://en.wikibooks.org/wiki/Haskell) (Wikibook)
