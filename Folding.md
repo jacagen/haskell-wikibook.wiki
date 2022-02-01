@@ -85,3 +85,7 @@ There is also a strict version of `foldl1`:
 ```haskell
 foldl1' :: (a -> a -> a) -> [a] -> a
 ```
+
+# References
+
+* https://en.wikipedia.org/wiki/Fold_(higher-order_function)
