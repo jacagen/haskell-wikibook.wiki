@@ -1,6 +1,6 @@
 # foldr
 
-```haskell```
+```haskell
 foldr :: (a -> b -> b) -> b -> [a] -> b
 ```
 
