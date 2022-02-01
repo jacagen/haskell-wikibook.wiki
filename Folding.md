@@ -57,6 +57,12 @@ foldl f acc (a:b:c:[]) = f (f (f acc a) b) c
 
 * This is tail-recursive, but since it's lazy, it holds the whole unevaluated expression in memory.
 
+Note:
+
+```haskell
+foldl f a es = foldr (flip (.)) id (map (flip f) es) a
+```
+
 # Guidelines 
 
 * use `foldr` on lists that might be infinite or where the fold is building up a data structure 
