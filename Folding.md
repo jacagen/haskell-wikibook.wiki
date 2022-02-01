@@ -3,6 +3,12 @@
 Right-associative fold
 
 ```haskell
+foldr :: Foldable t => (a -> b -> b) -> b -> t a -> b
+```
+
+Or more colloquially:
+
+```haskell
 foldr :: (a -> b -> b) -> b -> [a] -> b
 ```
 
@@ -24,6 +30,12 @@ foldr f acc (a:b:c:[]) = f a (f b (f c acc))
 # foldl
 
 Left-associative fold
+
+```haskell
+foldl :: Foldable t => (b -> a -> b) -> b -> t a -> b
+```
+
+Or more colloquially:
 
 ```haskell
 foldl :: (a -> b -> a) -> a -> [b] -> a
