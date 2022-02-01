@@ -66,3 +66,16 @@ foldl' :: (b -> a -> b) -> b -> [a] -> b
 ```
 
 Strict: forces the evaluation after each step (_i.e._ avoids holding the whole unevaluated expression in memory)
+
+## foldr1 & foldl1
+
+```haskell
+foldr1 :: Foldable t => (a -> a -> a) -> t a -> a
+foldl1 :: Foldable t => (a -> a -> a) -> t a -> a
+```
+
+There is also a strict version of `foldl1`:
+
+```haskell
+foldl1' :: (a -> a -> a) -> [a] -> a
+```
