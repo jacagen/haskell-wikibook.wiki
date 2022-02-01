@@ -38,7 +38,7 @@ foldl :: Foldable t => (b -> a -> b) -> b -> t a -> b
 Or more colloquially:
 
 ```haskell
-foldl :: (a -> b -> a) -> a -> [b] -> a
+foldl :: (b -> a -> b) -> b -> [a] -> b
 ```
 
 ```
