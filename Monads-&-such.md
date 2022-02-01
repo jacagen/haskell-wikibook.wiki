@@ -6,8 +6,8 @@ Functor
         +-- Alternative
         |
         +-- Monad
-             |
-             +-- MonadPlus
+              |
+              +-- MonadPlus
 ```
 
 In brief:
@@ -23,7 +23,7 @@ In brief:
 ```haskell
 class Monoid m where 
   mempty  :: m
-  mappend :: m -> m -> m  -- Synonym: <>
+  mappend :: m -> m -> m  -- Synonym: (<>)
 
   -- Other
   mconcat :: [a] -> a
