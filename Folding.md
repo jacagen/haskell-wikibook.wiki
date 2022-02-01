@@ -120,6 +120,25 @@ newtype Endo b = Endo { appEndo :: b -> b }
 instance Monoid Endo
 ```
 
+This could be used to define a `foldComposing`, _e.g._:
+
+```haskell
+foldComposing :: (a -> (b -> b)) -> [a] -> Endo b
+foldComposing f = foldMap (Endo . f)
+
+Endo (f a) <> (Endo (f b) <> (Endo (f c) <> (Endo id))) -- foldComposing f [a,b,c]
+Endo (f a . (f b . (f c . id))) 
+-- (<>) and (.) are associative, so we don't actually need the parentheses.
+
+-- As an example, here is a step-by-step evaluation:
+foldComposing (+) [1, 2, 3]
+foldMap (Endo . (+)) [1, 2, 3]
+mconcat (fmap (Endo . (+)) [1, 2, 3]) 
+mconcat (fmap Endo [(+1), (+2), (+3)])
+mconcat [Endo (+1), Endo (+2), Endo (+3)]
+Endo ((+1) . (+2) . (+3))
+Endo (+6)
+```
 
 
 # References
