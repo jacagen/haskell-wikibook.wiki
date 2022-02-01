@@ -43,12 +43,11 @@ a   :       foldl f acc      f   c
 foldl f acc (a:b:c:[]) = f (f (f acc a) b) c
 ```
 
-## Notes
-This is tail-recursive, but since it's lazy, it holds the whole unevaluated expression in memory.
+* This is tail-recursive, but since it's lazy, it holds the whole unevaluated expression in memory.
 
-## Variations
+# Variations
 
-### Data.List.foldl'
+## Data.List.foldl'
 
 ```haskell
 foldl' :: (b -> a -> b) -> b -> [a] -> b
