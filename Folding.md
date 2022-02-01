@@ -131,8 +131,8 @@ Endo (f a . (f b . (f c . id)))
 -- (<>) and (.) are associative, so we don't actually need the parentheses.
 
 -- As an example, here is a step-by-step evaluation:
-foldComposing (+) [1, 2, 3]
-foldMap (Endo . (+)) [1, 2, 3]
+foldComposing (+)          [1, 2, 3]
+foldMap (Endo . (+))       [1, 2, 3]
 mconcat (fmap (Endo . (+)) [1, 2, 3]) 
 mconcat (fmap Endo [(+1), (+2), (+3)])
 mconcat [Endo (+1), Endo (+2), Endo (+3)]
