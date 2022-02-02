@@ -1,4 +1,8 @@
-# foldr
+# Catamorphisms
+
+A _catamorphism_ is a general way to collapse a data structure into a single value.
+
+## foldr
 
 Right-associative fold
 
@@ -27,7 +31,7 @@ a   :       foldr f acc   a   f
 foldr f acc (a:b:c:[]) = f a (f b (f c acc))
 ```
 
-# foldl
+## foldl
 
 Left-associative fold
 
@@ -63,15 +67,15 @@ Note:
 foldl f a es = foldr (flip (.)) id (map (flip f) es) a
 ```
 
-# Guidelines 
+## Guidelines 
 
 * use `foldr` on lists that might be infinite or where the fold is building up a data structure 
 * use `foldl'` (see [below](https://github.com/jacagen/haskell-wikibook/wiki/Folding#datalistfoldl) if the list is known to be finite and comes down to a single value
 * there is almost never a good reason to use `foldl`, though it might just work if the lists fed to it are not too long
 
-# Variations
+## Variations
 
-## Data.List.foldl'
+### Data.List.foldl'
 
 ```haskell
 foldl' :: (b -> a -> b) -> b -> [a] -> b
@@ -79,7 +83,7 @@ foldl' :: (b -> a -> b) -> b -> [a] -> b
 
 Strict: forces the evaluation after each step (_i.e._ avoids holding the whole unevaluated expression in memory)
 
-## foldr1 & foldl1
+### foldr1 & foldl1
 
 ```haskell
 foldr1 :: Foldable t => (a -> a -> a) -> t a -> a
