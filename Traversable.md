@@ -10,3 +10,5 @@ class (Functor t, Foldable t) => Traversable t where
 ```
 
 `Traversable` : `Functor` :: `Foldable` : `Monoid`
+
+In particular, `sequenceA` is analogous to `fold`.
