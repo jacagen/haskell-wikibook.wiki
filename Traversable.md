@@ -9,4 +9,4 @@ class (Functor t, Foldable t) => Traversable t where
     sequence  :: Monad m => t (m a) -> m (t a)
 ```
 
-`Traversable` : `Functor` :: `Foldable` :: `Monoid`
+`Traversable` : `Functor` :: `Foldable` : `Monoid`
