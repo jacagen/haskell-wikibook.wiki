@@ -1,1 +1,1 @@
-Welcome to the haskell-wikibook wiki!
+Notes on Haskell. Note that some text is shamelessly plagiarized from some of the sources in the [references](References).
