@@ -98,7 +98,7 @@ foldl1' :: (a -> a -> a) -> [a] -> a
 
 # With Monads
 
-## Foldable
+## Data.Foldable.Foldable
 
 ```haskell
 class Foldable t where -- Must define *either* foldMap or foldr
