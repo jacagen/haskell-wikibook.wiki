@@ -18,27 +18,6 @@ In brief:
 (=<<) :: Monad t       =>   (a -> t b) -> (t a -> t b)
 ```
 
-# Monoid
-
-```haskell
-class Monoid m where 
-  mempty  :: m
-  mappend :: m -> m -> m  -- Synonym: (<>)
-
-  -- Other
-  mconcat :: [a] -> a
-```
-
-## Laws
-
-|Name | Law |
-|--- | --- |
-| associativity | `(x <> y) <> z` **=** `x <> (y <> z)` |
-| left identity | `mempty <> x` **=** `x` |
-| right identity | `x <> mempty` **=** `x` |
-
-
-
 # Functor
 
 ```haskell
