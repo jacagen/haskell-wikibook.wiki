@@ -96,7 +96,9 @@ There is also a strict version of `foldl1`:
 foldl1' :: (a -> a -> a) -> [a] -> a
 ```
 
-# With Monads
+# With Monoids
+
+See [Traversable](Traversable) for parallels between `Foldable` and `Traversable`.
 
 ## Data.Foldable.Foldable
 
