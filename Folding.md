@@ -131,11 +131,25 @@ class Foldable t where -- Must define *either* foldMap or foldr
 
 Lists are the _free monoid_ for Haskell types, meaning that any value can be promoted to the monoid in a way which neither adds nor erases any information.  This implies that folding any more-complicated structure will be lossy.
 
-`Foldable` has the following property, for any [monoid homomorphism](Monoids#monoid-homomorphism) `g`:
+### Properties
+1) For any [monoid homomorphism](Monoids#monoid-homomorphism) `g`:
 
 ```haskell
 foldMap (g . f) = g . foldMap f
 ```
+
+2) If the `Foldable` structure is a `Functor`, then:
+
+```haskell
+foldMap f = fold . fmap f
+```
+
+And therefore:
+
+```haskell
+foldMap g . fmap f = foldMap (g . f) = g . foldMap f
+```
+
 
 ## Data.Monad.Endo
 
