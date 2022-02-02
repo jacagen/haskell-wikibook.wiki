@@ -2,12 +2,14 @@
 Functor
   |
   +-- Applicative
-        |
-        +-- Alternative
-        |
-        +-- Monad
-              |
-              +-- MonadPlus
+  |     |
+  |     +-- Alternative
+  |     |
+  |     +-- Monad
+  |           |
+  |           +-- MonadPlus
+  |
+  +-- Traversable
 ```
 
 In brief:
