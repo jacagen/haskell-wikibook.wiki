@@ -127,6 +127,10 @@ class Foldable t where -- Must define *either* foldMap or foldr
 
 ```
 
+`Foldable` folds are less general than the catamorphisms described above--they are "lossy," in that you cannot always reconstruct the original structure from its folded form.
+
+Lists are the _free monoid_ for Haskell types, meaning that any value can be promoted to the monoid in a way which neither adds nor erases any information.  This implies that folding any more-complicated structure will be lossy.
+
 ## Data.Monad.Endo
 
 ```haskell
