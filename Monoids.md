@@ -23,3 +23,10 @@ Given any two monoids `A` and `B`, a function `f :: A -> B` is a _monoid homomor
 f mempty          = mempty
 f (x `mappend` y) = f x `mappend` f y
 ```
+
+For example, `length` is a function from the Monoid of (`[]`, `++`) to the Monoid of (`Int`, `+`) because:
+
+```haskell
+length []         = 0
+length (xs ++ ys) = length xs + length ys
+```
