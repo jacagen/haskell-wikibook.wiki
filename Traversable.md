@@ -1,5 +1,6 @@
 ```haskell
 class (Functor t, Foldable t) => Traversable t where
+    -- Need to define one of the two below. It is better to implement `traverse`, as its default definition requires two runs.
     traverse  :: Applicative f => (a -> f b) -> t a -> f (t b)
     sequenceA :: Applicative f => t (f a) -> f (t a)
 
