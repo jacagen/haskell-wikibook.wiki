@@ -8,3 +8,5 @@ class (Functor t, Foldable t) => Traversable t where
     mapM      :: Monad m => (a -> m b) -> t a -> m (t b)
     sequence  :: Monad m => t (m a) -> m (t a)
 ```
+
+`Traversable` : `Functor` :: `Foldable` :: `Monoid`
