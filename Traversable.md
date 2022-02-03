@@ -10,9 +10,25 @@ class (Functor t, Foldable t) => Traversable t where
     sequence  :: Monad m => t (m a) -> m (t a)
 ```
 
+# Analogies
+
 `Traversable` : `Functor` :: `Foldable` : `Monoid`
 
 In particular, 
 
 - `sequenceA` is analogous to `fold`
 - `traverse` is analogous to `foldMap`
+
+``` haskell
+instance Functor [] where
+    fmap _ []         = []
+    fmap f (x:xs)     = f x : fmap f xs
+
+instance Foldable [] where
+    foldMap _ []      = mempty
+    foldMap f (x:xs)  = f x <> foldMap f xs
+
+instance Traversable [] where
+    traverse _ []     = pure []
+    traverse f (x:xs) = (:) <$> f x <*> traverse f xs
+```
