@@ -22,6 +22,17 @@ Also, if t is an applicative homomorphism, then the _naturality_ law applies:
 
 `t . traverse f` **=** `traverse (t . f)`
 
+# Applicative homomorphism
+
+An _applicative homomorphism_ is a function which preserves the Applicative operations, so that given any choice of `f`, `g`, and `a`:
+
+```haskell
+t :: (Applicative f, Applicative g) => f a -> g a
+
+t (pure x) = pure x
+t (x <*> y) = t x <*> t y
+```
+
 # Analogies
 
 `Traversable` : `Functor` :: `Foldable` : `Monoid`
