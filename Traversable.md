@@ -10,6 +10,13 @@ class (Functor t, Foldable t) => Traversable t where
     sequence  :: Monad m => t (m a) -> m (t a)
 ```
 
+# Laws
+
+|Name | Law |
+|--- | --- |
+| identity | `traverse Identity` **=** `Identity` |
+| composition | `traverse (Compose . fmap g . f)` **=** `Compose . fmap (traverse g) . traverse f` |
+
 # Analogies
 
 `Traversable` : `Functor` :: `Foldable` : `Monoid`
