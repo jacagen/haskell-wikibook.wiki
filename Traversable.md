@@ -17,6 +17,11 @@ class (Functor t, Foldable t) => Traversable t where
 | identity | `traverse Identity` **=** `Identity` |
 | composition | `traverse (Compose . fmap g . f)` **=** `Compose . fmap (traverse g) . traverse f` |
 
+
+Also, if t is an applicative homomorphism, then the _naturality_ law applies:
+
+`t . traverse f` **=** `traverse (t . f)`
+
 # Analogies
 
 `Traversable` : `Functor` :: `Foldable` : `Monoid`
