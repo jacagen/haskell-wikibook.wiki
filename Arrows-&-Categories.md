@@ -20,10 +20,12 @@ class Category y where
 ```haskell
 class Category y => Arrow y where
     -- Minimal implementation: arr and first
-    arr    :: (a -> b) -> y a b                 -- converts function to arrow
-    first  :: y a b -> y (a, c) (b, c)          -- maps over first component
+    arr     :: (a -> b) -> y a b                 -- converts function to arrow
+    first   :: y a b -> y (a, c) (b, c)          -- maps over first component
 
-    second :: y a b -> y (c, a) (c, b)          -- maps over second component
-    (***)  :: y a c -> y b d -> y (a, b) (c, d) -- first and second combined
-    (&&&)  :: y a b -> y a c -> y a (b, c)      -- (***) on a duplicated value
+    second  :: y a b -> y (c, a) (c, b)          -- maps over second component
+    (***)   :: y a c -> y b d -> y (a, b) (c, d) -- first and second combined
+    (&&&)   :: y a b -> y a c -> y a (b, c)      -- (***) on a duplicated value
+    (&&&)   :: y b c -> y b c' -> y b (c, c')
+    returnA :: y b b                             -- Do-nothing arrow
 ```
