@@ -31,3 +31,15 @@ class Category y => Arrow y where
 ```
 
 ![Arrow operations](https://github.com/jacagen/haskell-wikibook/blob/main/doc/Screen%20Shot%202022-02-05%20at%207.43.28%20AM.png)
+
+# ArrowChoice
+
+```haskell
+class Arrow y => ArrowChoice y where
+    -- Minimal implementation: left
+    left  :: y a b -> y (Either a c) (Either b c)          -- maps over left choice
+
+    right :: y a b -> y (Either c a) (Either c b)          -- maps over right choice
+    (+++) :: y a c -> y b d -> y (Either a b) (Either c d) -- left and right combined
+    (|||) :: y a c -> y b c -> y (Either a b) c            -- (+++), then merge results
+```
