@@ -112,7 +112,7 @@ class Applicative f => Alternative f where
 ```haskell
 class Applicative m => Monad m where
     return   :: a -> m a                                -- equivalent to pure
-    (>>=)    :: m a -> (a -> m b) -> m b                -- Bind - the (a -> m b) is a "Kliesi morphism"
+    (>>=)    :: m a -> (a -> m b) -> m b                -- Bind - the (a -> m b) is a "Kliesli morphism"
 
     -- Other
     (>>)     :: m a -> m b -> m b                       -- "Then," equivalent to (*>)
