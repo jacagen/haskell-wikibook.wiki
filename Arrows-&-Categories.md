@@ -30,4 +30,4 @@ class Category y => Arrow y where
     returnA :: y b b                             -- Do-nothing arrow
 ```
 
-![Arrow operations](https://github.com/jacagen/haskell-wikibook/blob/main/doc/ArrowsConveyors_star2.png)
+![Arrow operations](https://github.com/jacagen/haskell-wikibook/blob/main/doc/Screen%20Shot%202022-02-05%20at%207.43.28%20AM.png)
