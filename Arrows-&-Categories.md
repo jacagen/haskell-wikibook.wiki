@@ -43,3 +43,10 @@ class Arrow y => ArrowChoice y where
     (+++) :: y a c -> y b d -> y (Either a b) (Either c d) -- left and right combined
     (|||) :: y a c -> y b c -> y (Either a b) c            -- (+++), then merge results
 ```
+
+# ArrowApply
+
+```haskell
+class Arrow y => ArrowApply y where
+    app :: y (y a b, a) b -- applies first component to second
+```
