@@ -38,7 +38,7 @@ class Functor f where
 ```haskell
 class Functor f => Applicative f where
     pure      :: a -> f a
-    (<*>)     :: f (a -> b) -> f a -> f b             -- The f (a -> b) can be roughly called a "morphism"
+    (<*>)     :: f (a -> b) -> f a -> f b             -- The f (a -> b) is a "static morphism"
 
     -- Other
     (*>)      :: f a -> f b -> f b
@@ -112,7 +112,7 @@ class Applicative f => Alternative f where
 ```haskell
 class Applicative m => Monad m where
     return   :: a -> m a                                -- equivalent to pure
-    (>>=)    :: m a -> (a -> m b) -> m b                -- Bind
+    (>>=)    :: m a -> (a -> m b) -> m b                -- Bind - the (a -> m b) is a "Kliesi morphism"
 
     -- Other
     (>>)     :: m a -> m b -> m b                       -- "Then," equivalent to (*>)
