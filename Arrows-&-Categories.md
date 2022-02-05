@@ -10,3 +10,16 @@ class Category y where
     id  :: y a a                   -- identity for composition.
     (.) :: y b c -> y a b -> y a c -- associative composition.
 ```
+
+# Arrow
+
+```haskell
+class Category y => Arrow y where
+    -- Minimal implementation: arr and first
+    arr    :: (a -> b) -> y a b                 -- converts function to arrow
+    first  :: y a b -> y (a, c) (b, c)          -- maps over first component
+
+    second :: y a b -> y (c, a) (c, b)          -- maps over second component
+    (***)  :: y a c -> y b d -> y (a, b) (c, d) -- first and second combined
+    (&&&)  :: y a b -> y a c -> y a (b, c)      -- (***) on a duplicated value
+```
