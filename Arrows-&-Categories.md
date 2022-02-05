@@ -7,8 +7,12 @@ The class for things that can be composed like functions
 
 ```haskell
 class Category y where
-    id  :: y a a                   -- identity for composition.
-    (.) :: y b c -> y a b -> y a c -- associative composition.
+    id    :: y a a                    -- identity for composition.
+    (.)   :: y b c -> y a b -> y a c  -- associative composition.
+
+    -- Also:
+    (<<<) :: y b c -> y a b -> y a c  -- Same as (.)
+    (>>>) :: y a b -> y b c -> y a c  -- Same as flip (.)
 ```
 
 # Arrow
