@@ -29,3 +29,5 @@ class Category y => Arrow y where
     (&&&)   :: y b c -> y b c' -> y b (c, c')
     returnA :: y b b                             -- Do-nothing arrow
 ```
+
+![Arrow operations](https://github.com/jacagen/haskell-wikibook/blob/main/doc/ArrowsConveyors_star2.png)
