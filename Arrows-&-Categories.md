@@ -26,7 +26,6 @@ class Category y => Arrow y where
     second  :: y a b -> y (c, a) (c, b)          -- maps over second component
     (***)   :: y a c -> y b d -> y (a, b) (c, d) -- first and second combined
     (&&&)   :: y a b -> y a c -> y a (b, c)      -- (***) on a duplicated value
-    (&&&)   :: y b c -> y b c' -> y b (c, c')
     returnA :: y b b                             -- Do-nothing arrow
 ```
 
