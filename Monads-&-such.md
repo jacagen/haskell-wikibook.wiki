@@ -88,7 +88,7 @@ fmap asl $ u *&* (v *&* w) = (u *&* v) *&* w -- Associativity
 fmap (g *** h) (u *&* v) = fmap g u *&* fmap h v -- Bonus law: Naturality
 -- g *** h = \(x, y) -> (g x, h y)
 ```
-# Alternative
+# Control.Applicative.Alternative
 ```haskell
 class Applicative f => Alternative f where
   empty :: f a
