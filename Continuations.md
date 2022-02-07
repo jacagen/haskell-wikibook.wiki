@@ -14,3 +14,5 @@ _E.g._
 -- suspended computation    continuation
 -- (a -> r) -> r            a -> r
 ```
+
+`flip ($)` converts any value into a suspended computation. Passing `id` into it as its continuation gives the original value.
