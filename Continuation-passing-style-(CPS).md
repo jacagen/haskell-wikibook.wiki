@@ -6,7 +6,7 @@
 
 `(a -> r)` is the _continuation_.  It specifies how the computation will be brought to a conclusion.
 
-_E.g._
+For example, the function call expression `($ 2) (4 *)`:
 
 ```haskell
 ($ 2)                       (4 *)
