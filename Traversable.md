@@ -55,3 +55,5 @@ instance Traversable [] where
     traverse _ []     = pure []
     traverse f (x:xs) = (:) <$> f x <*> traverse f xs
 ```
+
+Foldable folds things up into a summary value.  Traversable allows you to _keep the structure of the original_.
