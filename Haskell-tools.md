@@ -28,6 +28,7 @@ From inside the newly-created directory:
 A lower-level (?) project setup, upon which stack is built.
 
 * [Cabal](https://www.haskell.org/cabal/)
+* [User guide](https://cabal.readthedocs.io/en/3.6/)
 
 # Haskell Language Server
 A server which IDEs (including VSCode) talk to in order to provide editing features.
