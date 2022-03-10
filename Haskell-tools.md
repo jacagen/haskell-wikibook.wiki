@@ -1,3 +1,8 @@
+# GHCup
+Can be used to install other tools. 
+
+* https://www.haskell.org/ghcup/
+
 # Stack
 
 `stack` seems to be the most modern way to set up a Haskell project (_i.e._ better than Cabal).
