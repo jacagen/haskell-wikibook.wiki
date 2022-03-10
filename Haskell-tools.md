@@ -1,7 +1,8 @@
 # GHCup
 Can be used to install other tools. 
 
-* https://www.haskell.org/ghcup/
+* [GHCup](https://www.haskell.org/ghcup/)
+* [Installing GHCup on Apple Silicon](https://gitlab.haskell.org/haskell/ghcup-hs/-/issues/101)
 
 # Stack
 
